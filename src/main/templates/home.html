@@ -4,7 +4,30 @@
 
 <div class="text-center py-20">
     <h1 class="title-text">spartan_space</h1>
-</div>
 
+    {% if user.is_authenticated %}
+        <div class="mt-8">
+            <a href="{% url 'event_list' %}" 
+               class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                View Event List
+            </a>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'create_event' %}" 
+               class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                Create Event (Orgs Only)
+            </a>
+        </div>
+
+    {% else %}
+        <p class="mt-6 text-gray-700">
+            Please 
+            <a href="{% url 'login' %}" class="text-blue-600 underline">login</a> 
+            or 
+            <a href="{% url 'signup' %}" class="text-blue-600 underline">register</a>.
+        </p>
+    {% endif %}
+</div>
 
 {% endblock %}

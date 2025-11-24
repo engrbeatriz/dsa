@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Create Event{% endblock %}
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">Create Event</h2>
+
+<form method="POST" class="space-y-4">
+    {% csrf_token %}
+
+    <!-- Title -->
+    <div>
+        <label class="block font-semibold mb-1">Title</label>
+        {{ form.title }}
+    </div>
+
+    <!-- Date -->
+    <div>
+        <label class="block font-semibold mb-1">Date</label>
+        {{ form.date }}
+    </div>
+
+    <!-- Time -->
+    <div>
+        <label class="block font-semibold mb-1">Time</label>
+        {{ form.time }}
+    </div>
+
+    <!-- Description -->
+    <div>
+    <label class="block font-semibold mb-1">Description</label>
+    {{ form.description }}
+    </div>
+
+
+    <button class="btn mt-4" type="submit">Create Event</button>
+</form>
+
+{% endblock %}
+
